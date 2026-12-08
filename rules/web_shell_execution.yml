@@ -1,0 +1,38 @@
+title: Web Server Spawning Command Shell (Potential Web Shell)
+id: 8c4d0e21-6e3f-4a29-8c7b-223344556602
+status: experimental
+description: Detects a web server process spawning a shell or scripting interpreter, commonly associated with web shell execution on application or payment gateway servers.
+references:
+    - https://attack.mitre.org/techniques/T1505/003/
+author: Monicah Kamau
+date: 2026/12/08
+tags:
+    - attack.persistence
+    - attack.t1505.003
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection_parent:
+        ParentImage|endswith:
+            - '/nginx'
+            - '/apache2'
+            - '/httpd'
+            - '/php-fpm'
+            - '/gunicorn'
+    selection_child:
+        Image|endswith:
+            - '/sh'
+            - '/bash'
+            - '/dash'
+            - '/zsh'
+            - '/python3'
+            - '/perl'
+    filter_legit_builds:
+        CommandLine|contains:
+            - 'collectstatic'
+            - 'healthcheck'
+    condition: selection_parent and selection_child and not filter_legit_builds
+falsepositives:
+    - Legitimate application health checks or deployment scripts executed directly by the web worker process
+level: critical

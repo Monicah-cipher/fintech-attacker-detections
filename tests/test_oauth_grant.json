@@ -1,0 +1,24 @@
+[
+  {
+    "case": "true_positive",
+    "description": "Unverified client granted wallet:write and transfers:create scopes",
+    "events": [
+      {
+        "event_action": "oauth_consent_granted",
+        "client_id": "suspicious-fin-plugin-01",
+        "granted_scopes": "profile wallet:write transfers:create"
+      }
+    ]
+  },
+  {
+    "case": "benign_false_positive",
+    "description": "Approved mobile client granted wallet:write scope",
+    "events": [
+      {
+        "event_action": "oauth_consent_granted",
+        "client_id": "mobile-app-android-v4",
+        "granted_scopes": "profile wallet:write"
+      }
+    ]
+  }
+]

